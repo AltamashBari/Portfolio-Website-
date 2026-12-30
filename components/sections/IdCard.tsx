@@ -178,7 +178,7 @@ export function IdCard({ className = "" }: { className?: string }) {
               />
             </div>
             <p className="idc-name">{profile.name}</p>
-            <p className="idc-role">BIM Architect, Façade Lead</p>
+            <p className="idc-role">BIM Architect</p>
             <dl className="idc-facts">
               <dt>Based in</dt>
               <dd>{profile.location}</dd>

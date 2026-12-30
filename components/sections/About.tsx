@@ -32,6 +32,10 @@ export function About() {
                 design intent, resolve the clashes, and keep architecture, structure, and MEP
                 speaking the same language from LOD400 through to as-built.
               </p>
+              <p>
+                He also builds his own Revit tools and AI playbooks, so repetitive work moves faster and
+                follows the same standard every time.
+              </p>
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">

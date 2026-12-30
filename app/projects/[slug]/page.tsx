@@ -6,10 +6,15 @@ import { ProjectHero } from "@/components/project/ProjectHero";
 import { ProjectMeta } from "@/components/project/ProjectMeta";
 import { ProjectStory } from "@/components/project/ProjectStory";
 import { ProjectNav } from "@/components/project/ProjectNav";
+import { ProjectTools } from "@/components/project/ProjectTools";
+import { CaseStudyIntro } from "@/components/project/CaseStudyIntro";
+import { CaseStudyBlocks } from "@/components/project/CaseStudyBlocks";
 import { BuildingExplorer } from "@/components/project/BuildingExplorer";
+import { getCaseStudy } from "@/lib/caseStudies";
 import { getDiagram } from "@/lib/diagrams";
 import { getAdjacentProjects, getAllSlugs, getProject } from "@/lib/projects";
 import { absoluteUrl, breadcrumbJsonLd, projectJsonLd } from "@/lib/seo";
+import { buildSlides } from "@/lib/slides";
 
 export function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }));
@@ -56,6 +61,7 @@ export default async function ProjectPage({
 
   const adjacent = getAdjacentProjects(slug);
   const diagram = getDiagram(slug);
+  const study = getCaseStudy(slug);
 
   return (
     <article>
@@ -68,7 +74,9 @@ export default async function ProjectPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(project)) }}
       />
 
-      <ProjectHero project={project} />
+      <ProjectHero project={project}>
+        <ProjectTools slides={buildSlides(project, study)} title={project.title} />
+      </ProjectHero>
 
       <section className="py-[var(--spacing-section)]">
         <Container>
@@ -89,9 +97,13 @@ export default async function ProjectPage({
         </Container>
       </section>
 
+      {study && <CaseStudyIntro study={study} />}
+
       {diagram && <BuildingExplorer diagram={diagram} />}
 
-      <ProjectStory project={project} />
+      {study && <CaseStudyBlocks study={study} />}
+
+      {!study?.replacesStory && <ProjectStory project={project} />}
 
       {adjacent && <ProjectNav prev={adjacent.prev} next={adjacent.next} />}
     </article>

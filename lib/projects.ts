@@ -187,9 +187,9 @@ export const projects: Project[] = [
     workType: "Architectural",
     featured: true,
     summary:
-      "A large-scale group-housing development in Lucknow: site analysis, five tower typologies, apartment-mix studies, massing comparisons and FSI planning across a 7.9-acre riverside plot.",
+      "A large-scale group-housing development in Lucknow: sixteen riverside towers, chosen by testing joined against separate towers on area, shared space and number of homes.",
     intro:
-      "Shalimar One World – Group Housing is a large-scale residential development in Lucknow, Uttar Pradesh, planned on a 7.9-acre (72,185 sqm) site on the bank of the Gomti river, as part of the wider Shalimar One World masterplan. Altamash contributed to the project during his time at Architect Hafeez Contractor, working across site and context analysis, residential tower and apartment planning, massing comparisons, and FSI planning.",
+      "Shalimar One World – Group Housing is a large-scale residential development in Lucknow, Uttar Pradesh, planned beside the Gomti river as part of the wider Shalimar One World masterplan. Sixteen towers stand on two plots with 66,107 sqm of land. Altamash contributed to the project during his time at Architect Hafeez Contractor, working across site and context analysis, residential tower and apartment planning, massing comparisons, and FSI planning.",
     cover: img(
       "shalimar-one-world-group-housing",
       "cover.jpg",
@@ -224,7 +224,7 @@ export const projects: Project[] = [
       },
       {
         heading: "Towers D & E — Combined Block Plans",
-        body: "Towers D and E were developed as combined-block typologies on Plot B, stacking 3BHK+Servant (Small/Medium), 3BHK and 2BHK+Study apartments around shared fire-rated corridors and dual cores, testing a higher-density block configuration alongside the point towers of Plot A.",
+        body: "Towers D and E were developed as combined-block typologies for the joined-tower option on Plot A, which was not taken forward, stacking 3BHK+Servant (Small/Medium), 3BHK and 2BHK+Study apartments around shared fire-rated corridors and dual cores, testing a higher-density block configuration alongside the separate point towers.",
       },
       {
         heading: "Comparative Massing Study",
@@ -232,7 +232,7 @@ export const projects: Project[] = [
       },
       {
         heading: "FSI & Planning Summary",
-        body: "Across Plot A (Towers A, B and C) and Plot B (Towers D, E and F), the project's area statement worked out to a combined FSI consumption of approximately 2,96,612 sq.m (about 3.19 million sq.ft) against a permissible FSI of approximately 2,98,926 sq.m (about 3.22 million sq.ft), keeping the overall massing within the site's development potential across the residential towers, club house and entrance-hall areas.",
+        body: "Across Plot A (Towers A, B and C) and Plot B (Tower F), the project's area statement worked out to a combined FSI consumption of approximately 2,96,612 sq.m (about 3.19 million sq.ft) against a permissible FSI of approximately 2,98,926 sq.m (about 3.22 million sq.ft), keeping the overall massing within the site's development potential across the residential towers, club house and entrance-hall areas.",
       },
       {
         heading: "My Contribution",
@@ -246,7 +246,7 @@ export const projects: Project[] = [
     specs: [
       { label: "Type", value: "Residential, Group Housing" },
       { label: "Location", value: "Lucknow, U.P." },
-      { label: "Site", value: "7.9 acres (72,185 sqm)" },
+      { label: "Site", value: "66,107 sqm (16.3 acres), two plots" },
       { label: "Status", value: "Design Development" },
       { label: "Role", value: "Architect Hafeez Contractor" },
     ],
@@ -327,7 +327,7 @@ export const projects: Project[] = [
     story: [
       {
         heading: "On the river's edge",
-        body: "The 7.9-acre plot sits on the bank of the Gomti, and the whole scheme is turned to face the water, trading a generic business park for a genuine riverfront address.",
+        body: "The 8-acre plot sits on the bank of the Gomti, and the whole scheme is turned to face the water, trading a generic business park for a genuine riverfront address.",
       },
       {
         heading: "Four towers, one deck",
@@ -341,7 +341,7 @@ export const projects: Project[] = [
     specs: [
       { label: "Type", value: "Commercial, Office" },
       { label: "Location", value: "Lucknow, Gomti riverfront" },
-      { label: "Site", value: "7.9 acres (32,550 sqm), 4 towers" },
+      { label: "Site", value: "32,550 sqm (8 acres), 4 towers" },
       { label: "Status", value: "Design development" },
     ],
   },
