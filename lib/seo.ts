@@ -42,7 +42,7 @@ export function personJsonLd() {
     },
     worksFor: {
       "@type": "Organization",
-      name: "Architect Hafeez Contractor",
+      name: "iRivet Software House",
     },
     address: {
       "@type": "PostalAddress",
