@@ -14,7 +14,6 @@ const SLIDE = 128;
 export function BuildingExplorer({ diagram }: { diagram: BuildingDiagram }) {
   const [active, setActive] = useState(diagram.initial);
   const { floors } = diagram;
-  const level = (i: number) => floors.length - i;
 
   return (
     <section aria-labelledby="floors-heading" className="pb-[var(--spacing-section)]">
@@ -53,7 +52,7 @@ export function BuildingExplorer({ diagram }: { diagram: BuildingDiagram }) {
                 >
                   <circle cx={f.dot[0]} cy={f.dot[1]} r={active === i ? 25 : 20} fill={active === i ? "#6a2330" : "#1f2c43"} stroke="#fff" strokeWidth="5" />
                   <text x={f.dot[0]} y={f.dot[1] + 7} textAnchor="middle">
-                    {level(i)}
+                    {f.mark}
                   </text>
                 </g>
               ))}
@@ -80,7 +79,7 @@ export function BuildingExplorer({ diagram }: { diagram: BuildingDiagram }) {
                       className="flex w-full items-center gap-4 py-4 text-left"
                     >
                       <span aria-hidden="true" className={`bx-num${on ? " is-on" : ""}`}>
-                        {level(i)}
+                        {f.mark}
                       </span>
                       <span className={`font-display text-2xl transition-colors ${on ? "text-navy" : "text-ink/75"}`}>
                         {f.name}
