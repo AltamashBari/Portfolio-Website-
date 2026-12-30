@@ -392,7 +392,6 @@ const studies: Record<string, CaseStudy> = {
           shot("gh-tower-d", "Tower D joined block floor plan"),
           shot("gh-tower-e", "Tower E joined block floor plan"),
           shot("gh-area", "Floor area statement for Plots A and B"),
-          shot("gh-table-ab-d", "Area count per floor, Towers A and B against Tower D"),
         ],
       },
     ],
