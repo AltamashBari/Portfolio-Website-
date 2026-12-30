@@ -1,0 +1,260 @@
+/*
+  Interactive pieces: ID card, toolkit tiles and the desk project menu.
+  Uses the colour tokens from globals.css.
+*/
+
+/* ---------- CV sheet ---------- */
+.cv-sheet {
+  overflow-x: clip;
+  background-image:
+    linear-gradient(rgba(31, 44, 67, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 44, 67, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center top;
+}
+.cv-label {
+  margin-bottom: 0.9rem;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--color-navy);
+}
+.cv-list { display: grid; gap: 1.1rem; font-size: 0.875rem; line-height: 1.45; color: var(--color-taupe); }
+.cv-list strong { display: block; font-size: 0.95rem; font-weight: 500; color: var(--color-ink); }
+.cv-list .tabular { display: block; color: var(--color-maroon); }
+
+/* ---------- ID card ---------- */
+.idc { --strap: var(--color-navy); --strap-soft: var(--color-navy-soft); position: relative; width: 300px; max-width: 100%; margin-inline: auto; }
+.idc-swing { transform-origin: 50% 0; will-change: transform; }
+.idc-lanyard {
+  display: block;
+  width: 100%;
+  height: 130px;
+  -webkit-mask-image: linear-gradient(transparent, #000 45%);
+  mask-image: linear-gradient(transparent, #000 45%);
+}
+.idc-card {
+  position: relative;
+  width: 272px;
+  height: 478px;
+  margin: -12px auto 0;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.3, 1.15, 0.5, 1);
+  transform: perspective(1200px) rotateY(0deg);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.idc-card:active { cursor: grabbing; }
+.idc-card[data-flipped="true"] { transform: perspective(1200px) rotateY(180deg); }
+.idc-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--color-elevated);
+  padding: 34px 18px 0;
+  color: var(--color-ink);
+  box-shadow: 0 24px 48px -22px rgba(33, 31, 28, 0.45), 0 0 0 1px rgba(33, 31, 28, 0.07);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.idc-slot {
+  position: absolute;
+  left: 50%;
+  top: 11px;
+  width: 46px;
+  height: 9px;
+  margin-left: -23px;
+  border-radius: 9px;
+  background: var(--color-stone);
+  box-shadow: inset 0 1px 2px rgba(33, 31, 28, 0.35);
+}
+.idc-top { display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; color: var(--color-taupe); }
+.idc-mark { font-family: var(--font-display), serif; font-size: 1.5rem; font-weight: 600; line-height: 1; color: var(--color-navy); }
+.idc-photo { position: relative; height: 244px; margin-top: 10px; overflow: hidden; border-radius: 6px; background: var(--color-sand); }
+.idc-photo img { object-position: 50% 30%; }
+.idc-name { margin-top: 12px; font-family: var(--font-display), serif; font-size: 1.6rem; font-weight: 600; line-height: 1; color: var(--color-navy); }
+.idc-role { margin-top: 5px; font-size: 0.8rem; color: var(--color-brown); }
+.idc-facts { display: grid; grid-template-columns: 62px 1fr; gap: 3px 8px; margin-top: 12px; font-size: 0.75rem; }
+.idc-facts dt { color: var(--color-taupe); }
+.idc-facts dd { font-weight: 500; }
+.idc-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: auto -18px 0;
+  padding: 0 18px;
+  height: 40px;
+  background: var(--color-maroon);
+  font-size: 0.72rem;
+  color: var(--color-canvas);
+}
+.idc-bars {
+  width: 74px;
+  height: 18px;
+  background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4px, currentColor 4px 5px, transparent 5px 9px, currentColor 9px 12px, transparent 12px 14px);
+}
+.idc-back { transform: rotateY(180deg); background: var(--color-navy); color: var(--color-canvas); }
+.idc-hello { margin-top: 14px; font-family: var(--font-display), serif; font-size: 2.3rem; font-weight: 500; line-height: 1; }
+.idc-contact { margin-top: 22px; font-size: 0.875rem; }
+.idc-contact dt { font-size: 0.75rem; color: rgba(247, 244, 238, 0.68); }
+.idc-contact dd { margin-bottom: 12px; }
+.idc-contact a { display: inline-block; padding: 2px 0; text-decoration: underline; text-decoration-color: rgba(247, 244, 238, 0.35); text-underline-offset: 4px; }
+.idc-contact a:hover { text-decoration-color: currentColor; }
+.idc-contact a:focus-visible { outline-color: var(--color-canvas); }
+.idc-motto { margin: auto 0 22px; font-family: var(--font-display), serif; font-size: 1.25rem; font-style: italic; color: rgba(247, 244, 238, 0.85); }
+.idc-hint { display: block; margin: 18px auto 0; padding: 8px 12px; font-size: 0.8rem; color: inherit; opacity: 0.72; cursor: pointer; }
+.idc-hint:hover { opacity: 1; }
+
+/* ---------- Toolkit ---------- */
+.tk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 10px; max-width: 340px; }
+.tk { position: relative; display: block; width: 100%; text-align: center; }
+.tk-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  margin-inline: auto;
+  border-radius: 12px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-canvas);
+  box-shadow: 0 8px 16px -9px rgba(33, 31, 28, 0.6);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.tk:hover .tk-tile, .tk:focus-visible .tk-tile { transform: translateY(-5px) rotate(-4deg); }
+.tk-tile svg { width: 32px; height: 32px; }
+.tk-badge { display: block; padding: 14px 10px; border: 1px solid var(--color-stone); border-radius: 12px; background: var(--color-elevated); text-align: center; transition: border-color 0.25s; }
+.tk-badge:hover { border-color: var(--color-navy); }
+.tk-badge img { width: 96px; height: auto; margin-inline: auto; }
+.tk-badge span { display: block; margin-top: 8px; font-size: 0.9rem; font-weight: 500; color: var(--color-ink); }
+.tk-badge small { font-size: 0.75rem; color: var(--color-taupe); }
+.tk-navy { background: var(--color-navy); }
+.tk-maroon { background: var(--color-maroon); }
+.tk-olive { background: var(--color-olive); }
+.tk-ink { background: var(--color-charcoal); }
+.tk-cert {
+  position: absolute;
+  right: -5px;
+  top: -5px;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #e0a93b;
+  font-size: 0.68rem;
+  color: var(--color-ink);
+}
+.tk-name { display: block; margin-top: 7px; font-size: 0.78rem; color: var(--color-brown); }
+.tk-tip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  z-index: 20;
+  width: max-content;
+  max-width: 170px;
+  padding: 8px 11px;
+  border-radius: 6px;
+  background: var(--color-ink);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--color-canvas);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.18s, transform 0.18s;
+}
+.tk-tip em { display: block; font-style: normal; color: #ecc36d; }
+.tk:hover .tk-tip, .tk:focus .tk-tip { opacity: 1; transform: translate(-50%, 0); }
+/* Notes in the outer columns open inward, so they never leave a phone screen. */
+.tk-grid > :nth-child(3n + 1) .tk-tip { left: 0; transform: translate(0, 4px); }
+.tk-grid > :nth-child(3n) .tk-tip { left: auto; right: 0; transform: translate(0, 4px); }
+.tk-grid > :nth-child(3n + 1) .tk:hover .tk-tip,
+.tk-grid > :nth-child(3n + 1) .tk:focus .tk-tip,
+.tk-grid > :nth-child(3n) .tk:hover .tk-tip,
+.tk-grid > :nth-child(3n) .tk:focus .tk-tip { transform: none; }
+.tk-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.tk-chips li { padding: 6px 13px; border: 1px solid var(--color-stone); border-radius: 99px; background: var(--color-elevated); font-size: 0.8rem; color: var(--color-brown); }
+
+/* ---------- Desk menu ---------- */
+.desk { position: relative; margin-top: 2.5rem; }
+.desk-art { display: block; width: 100%; height: auto; overflow: visible; }
+.desk-item { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.desk-item.is-lit { transform: translateY(-9px); }
+.desk-shot { transition: opacity 0.45s; }
+.desk-small { font: 600 10px var(--font-sans), sans-serif; letter-spacing: 0.06em; fill: var(--color-taupe); }
+.desk-serif { font: 600 21px var(--font-display), serif; fill: var(--color-navy); }
+.desk-spine { font: 600 9px var(--font-sans), sans-serif; letter-spacing: 0.06em; fill: var(--color-canvas); }
+.desk-spine.is-dark { fill: var(--color-ink); }
+.desk-caption { font: 500 14px var(--font-sans), sans-serif; fill: var(--color-canvas); }
+.desk-spot { position: absolute; display: block; cursor: pointer; }
+.desk-dot, .desk-pill > span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-maroon);
+  font-weight: 600;
+  color: var(--color-canvas);
+}
+.desk-dot {
+  position: absolute;
+  right: -10px;
+  top: -10px;
+  width: 28px;
+  height: 28px;
+  font-size: 0.82rem;
+  box-shadow: 0 0 0 4px var(--color-canvas);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.desk-spot:hover .desk-dot { transform: scale(1.18); }
+.desk-tag {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  z-index: 5;
+  width: max-content;
+  padding: 7px 13px;
+  border-radius: 6px;
+  background: var(--color-navy);
+  font-size: 0.82rem;
+  color: var(--color-canvas);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 5px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.desk-spot:hover .desk-tag { opacity: 1; transform: translate(-50%, 0); }
+.desk-menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 1.75rem; }
+.desk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 7px 18px 7px 8px;
+  border: 1px solid var(--color-stone);
+  border-radius: 99px;
+  background: var(--color-elevated);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+.desk-pill > span { width: 30px; height: 30px; font-size: 0.82rem; }
+.desk-pill:hover, .desk-pill.is-lit { border-color: var(--color-navy); background: var(--color-navy); color: var(--color-canvas); }
+
+@media (max-width: 640px) {
+  .desk-dot { right: -5px; top: -7px; width: 19px; height: 19px; font-size: 0.65rem; box-shadow: 0 0 0 2px var(--color-canvas); }
+  .desk-menu { gap: 9px; }
+}
+/* Touch has no hover, so labels would stick after a tap. */
+@media (hover: none) {
+  .desk-tag { display: none; }
+}

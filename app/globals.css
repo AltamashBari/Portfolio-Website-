@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./interactive.css";
 
 /*
 STUDIO SORREL - design tokens
@@ -21,6 +22,11 @@ and a single muted olive accent used sparingly and consistently page-wide.
   /* Single accent - muted olive (AA as text on canvas & sand) */
   --color-olive: #605d37;
   --color-olive-soft: #8a8558; /* olive on dark surfaces */
+
+  /* Interactive accents - ID card, toolkit, desk menu */
+  --color-navy: #1f2c43;
+  --color-navy-soft: #33425c;
+  --color-maroon: #6a2330;
 
   /* Radius - near-sharp, architectural */
   --radius: 2px;

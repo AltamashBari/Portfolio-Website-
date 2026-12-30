@@ -45,10 +45,11 @@ export function FloatingRow({
 }: FloatingRowProps) {
   const reduce = useReducedMotion();
   const [ready, setReady] = useState(false);
+  const [copies, setCopies] = useState(2);
 
   const trackRef = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
-  const halfWidth = useRef(0);
+  const loopWidth = useRef(0);
   const paused = useRef(false);
   const pressed = useRef(false);
   const dragging = useRef(false);
@@ -57,10 +58,22 @@ export function FloatingRow({
   const pointerId = useRef<number | null>(null);
   const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // One loop is the distance from a card to its first repeat. Short rows need
+  // more than two sets of cards, or wide screens show an empty stretch.
   useEffect(() => {
-    if (!trackRef.current) return;
-    halfWidth.current = trackRef.current.scrollWidth / 2;
-    setReady(true);
+    const track = trackRef.current;
+    if (!track) return;
+    const measure = () => {
+      const first = track.children[0] as HTMLElement | undefined;
+      const repeat = track.children[projects.length] as HTMLElement | undefined;
+      if (!first || !repeat) return;
+      loopWidth.current = repeat.offsetLeft - first.offsetLeft;
+      setCopies(Math.ceil(window.innerWidth / loopWidth.current) + 1);
+      setReady(true);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
   }, [projects]);
 
   useEffect(() => {
@@ -72,10 +85,10 @@ export function FloatingRow({
   const dir = direction === "left" ? -1 : 1;
 
   useAnimationFrame((_, delta) => {
-    if (!halfWidth.current || paused.current || dragging.current) return;
+    if (!loopWidth.current || paused.current || dragging.current) return;
     let next = x.get() + dir * speed * (delta / 1000);
-    if (next <= -halfWidth.current) next += halfWidth.current;
-    if (next >= 0) next -= halfWidth.current;
+    if (next <= -loopWidth.current) next += loopWidth.current;
+    if (next >= 0) next -= loopWidth.current;
     x.set(next);
   });
 
@@ -104,7 +117,7 @@ export function FloatingRow({
   }
 
   function onPointerMove(e: ReactPointerEvent<HTMLDivElement>) {
-    if (!pressed.current || !halfWidth.current) return;
+    if (!pressed.current || !loopWidth.current) return;
     const delta = e.clientX - dragStartX.current;
 
     if (!dragging.current) {
@@ -117,8 +130,8 @@ export function FloatingRow({
     }
 
     let next = dragStartValue.current + delta;
-    while (next <= -halfWidth.current) next += halfWidth.current;
-    while (next >= 0) next -= halfWidth.current;
+    while (next <= -loopWidth.current) next += loopWidth.current;
+    while (next >= 0) next -= loopWidth.current;
     x.set(next);
   }
 
@@ -193,7 +206,7 @@ export function FloatingRow({
             onPointerUp={endDrag}
             onPointerCancel={endDrag}
           >
-            {[...projects, ...projects].map((project, i) => (
+            {Array.from({ length: copies }, () => projects).flat().map((project, i) => (
               <FloatingProjectCard
                 key={`${project.slug}-${i}`}
                 project={project}

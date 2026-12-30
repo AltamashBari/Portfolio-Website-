@@ -24,7 +24,7 @@ export function personJsonLd() {
     description: profile.positioning,
     url: SITE_URL,
     email: `mailto:${profile.email}`,
-    image: absoluteUrl("/portfolio/altamash.jpg"),
+    image: absoluteUrl("/portfolio/altamash-portrait.jpg"),
     telephone: profile.phoneUAE,
     sameAs: [profile.linkedin, profile.issuu],
     knowsAbout: [
@@ -42,7 +42,7 @@ export function personJsonLd() {
     },
     worksFor: {
       "@type": "Organization",
-      name: "Architect Hafeez Contractor",
+      name: "iRivet Software House",
     },
     address: {
       "@type": "PostalAddress",
