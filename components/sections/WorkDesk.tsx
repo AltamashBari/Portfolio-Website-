@@ -46,7 +46,10 @@ export function WorkDesk({ groups }: WorkDeskProps) {
 
   // The theme lives on <html>, so it survives moving between pages.
   useEffect(() => {
-    setNight(document.documentElement.classList.contains("night"));
+    const sync = () => setNight(document.documentElement.classList.contains("night"));
+    sync();
+    window.addEventListener("nightchange", sync);
+    return () => window.removeEventListener("nightchange", sync);
   }, []);
 
   function toggleNight() {
@@ -137,9 +140,9 @@ export function WorkDesk({ groups }: WorkDeskProps) {
           <rect x="1023" y="466" width="188" height="39" fill="#11192a" />
           {/* Certificates rise out of the top drawer as it opens. */}
           <g className={`desk-papers${drawerOpen || hover === "certificates" ? " is-open" : ""}`}>
-            <rect x="1040" y="470" width="70" height="40" fill="#fff" stroke="var(--color-stone)" />
-            <rect x="1086" y="474" width="70" height="40" fill="#f3dfae" stroke="var(--color-stone)" />
-            <rect x="1132" y="470" width="66" height="40" fill="#fff" stroke="var(--color-stone)" />
+            <rect x="1040" y="470" width="70" height="32" fill="#fff" stroke="var(--color-stone)" />
+            <rect x="1086" y="474" width="70" height="28" fill="#f3dfae" stroke="var(--color-stone)" />
+            <rect x="1132" y="470" width="66" height="32" fill="#fff" stroke="var(--color-stone)" />
             <path d="M1048 478h34M1094 482h30M1140 478h32" stroke="var(--color-maroon)" strokeWidth="3" />
           </g>
           {[558, 512, 466].map((y, i) => (
