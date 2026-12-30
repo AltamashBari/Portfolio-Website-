@@ -60,6 +60,8 @@ export interface Project {
   /** Selected Works row: Architectural Projects / Interior Design / Design Competition Entries. */
   workType: ProjectWorkType;
   featured: boolean;
+  /** Award won by the project itself, with an honest note on involvement. */
+  award?: { title: string; note: string };
   /** One line used on cards and listings. */
   summary: string;
   /** Opening paragraph on the case-study page. */
@@ -97,6 +99,8 @@ export interface Certification {
   title: string;
   organisation: string;
   year: string;
+  /** Scan of the certificate, e.g. /portfolio/certificates/name.webp */
+  image?: string;
 }
 
 export interface Faq {
