@@ -337,7 +337,7 @@ const studies: Record<string, CaseStudy> = {
         type: "gallery",
         title: "Reading the site first",
         intro: "The studies that came before the first tower was drawn.",
-        points: ["Sun path set the direction of the towers", "A university, parks, a hospital and a stadium lie within 8 km", "The site sits at the edge of a larger masterplan"],
+        points: ["The sun path was mapped before the towers were placed", "A university, parks, a hospital and a stadium lie within 8 km", "The site sits at the edge of a larger masterplan"],
         shots: [
           shot("gh-sun", "Summer and winter sun path over the site"),
           shot("gh-extents", "Landmarks within 3, 5 and 8 km of the site"),

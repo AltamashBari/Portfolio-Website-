@@ -75,7 +75,7 @@ export function buildSlides(project: Project, study?: CaseStudy): Slide[] {
         kind: "content",
         title: block.heading.replace(/^\d+\s*[—-]\s*/, ""),
         points: talkingPoints(block.body),
-        shots: images.map(toShot),
+        shots: (images.length ? images : [project.cover]).map(toShot),
       });
     });
   }
