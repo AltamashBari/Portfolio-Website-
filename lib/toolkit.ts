@@ -19,15 +19,16 @@ export interface Tool {
   icon: ToolIcon;
   use: string;
   tone: "navy" | "maroon" | "olive" | "ink";
-  certified?: boolean;
+  /** Holds an Autodesk Authorized Training Center certificate for it. */
+  trained?: boolean;
 }
 
 export const toolkit: { label: string; tools: Tool[] }[] = [
   {
     label: "Design & BIM",
     tools: [
-      { name: "Revit", icon: "building", use: "BIM models and drawings to LOD400", tone: "navy", certified: true },
-      { name: "Navisworks", icon: "clash", use: "Clash detection and coordination", tone: "olive", certified: true },
+      { name: "Revit", icon: "building", use: "BIM models and drawings to LOD400", tone: "navy", trained: true },
+      { name: "Navisworks", icon: "clash", use: "Clash detection and coordination", tone: "olive", trained: true },
       { name: "AutoCAD", icon: "compass", use: "Working and shop drawings", tone: "maroon" },
       { name: "Dynamo", icon: "nodes", use: "Scripts that automate modelling", tone: "ink" },
       { name: "SketchUp", icon: "volume", use: "Massing and interior models", tone: "navy" },
@@ -49,21 +50,4 @@ export const strengths = [
   "As-built LOD400",
   "Authority submissions",
   "RFI & site support",
-];
-
-/**
- * Official certification badges, issued to Altamash through Credly.
- * Add the public badge link (https://www.credly.com/badges/...) and the
- * downloaded badge image to show one. A badge without both stays hidden.
- */
-export interface CredentialBadge {
-  title: string;
-  year: string;
-  url: string;
-  image: string;
-}
-
-export const credentialBadges: CredentialBadge[] = [
-  { title: "Autodesk Certified Professional: Revit", year: "2024", url: "", image: "" },
-  { title: "Autodesk Certified Professional: Navisworks", year: "2024", url: "", image: "" },
 ];

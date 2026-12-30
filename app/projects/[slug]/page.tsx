@@ -6,6 +6,8 @@ import { ProjectHero } from "@/components/project/ProjectHero";
 import { ProjectMeta } from "@/components/project/ProjectMeta";
 import { ProjectStory } from "@/components/project/ProjectStory";
 import { ProjectNav } from "@/components/project/ProjectNav";
+import { BuildingExplorer } from "@/components/project/BuildingExplorer";
+import { getDiagram } from "@/lib/diagrams";
 import { getAdjacentProjects, getAllSlugs, getProject } from "@/lib/projects";
 import { absoluteUrl, breadcrumbJsonLd, projectJsonLd } from "@/lib/seo";
 
@@ -53,6 +55,7 @@ export default async function ProjectPage({
   if (!project) notFound();
 
   const adjacent = getAdjacentProjects(slug);
+  const diagram = getDiagram(slug);
 
   return (
     <article>
@@ -85,6 +88,8 @@ export default async function ProjectPage({
           </div>
         </Container>
       </section>
+
+      {diagram && <BuildingExplorer diagram={diagram} />}
 
       <ProjectStory project={project} />
 

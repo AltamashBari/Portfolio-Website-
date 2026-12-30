@@ -30,6 +30,7 @@ export function ProjectCard({
           priority={priority}
           className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform group-hover:scale-[1.06]"
         />
+        {project.award && <span className="award-tag">Award-winning project</span>}
       </TiltFrame>
 
       <div className="mt-5 flex items-baseline justify-between gap-6">

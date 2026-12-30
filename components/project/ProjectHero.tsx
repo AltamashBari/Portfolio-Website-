@@ -6,7 +6,7 @@ import type { Project } from "@/lib/types";
 
 export function ProjectHero({ project }: { project: Project }) {
   return (
-    <section className="relative min-h-[85vh] w-full overflow-hidden">
+    <section className="day relative min-h-[85vh] w-full overflow-hidden">
       <div className="absolute inset-0">
         <ParallaxImage
           src={project.cover.src}
@@ -42,6 +42,12 @@ export function ProjectHero({ project }: { project: Project }) {
             <span>{project.year}</span>
             <span>{project.status}</span>
           </div>
+          {project.award && (
+            <div className="mt-7 max-w-xl border-l-2 border-[#e0a93b] pl-4 text-sm leading-relaxed text-canvas">
+              <p className="font-medium">{project.award.title}</p>
+              <p className="text-canvas/80">{project.award.note}</p>
+            </div>
+          )}
         </Reveal>
       </Container>
     </section>

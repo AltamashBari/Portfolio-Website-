@@ -78,6 +78,7 @@ export function FloatingProjectCard({
           draggable={false}
           className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform group-hover:scale-[1.03] group-focus-visible:scale-[1.03]"
         />
+        {project.award && <span className="award-tag">Award-winning project</span>}
       </div>
 
       <div className="mt-4 flex items-baseline justify-between gap-4">

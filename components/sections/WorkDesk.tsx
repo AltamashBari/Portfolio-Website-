@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { getImageProps } from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/ui/Container";
+import { CertificateDialog } from "@/components/sections/CertificateDialog";
 import type { Project } from "@/lib/types";
 
 type GroupKey = "architecture" | "interiors" | "competitions";
-type SpotKey = GroupKey | "experience" | "contact";
+type SpotKey = GroupKey | "experience" | "contact" | "certificates";
 
 interface WorkDeskProps {
   groups: { key: GroupKey; label: string; projects: Project[] }[];
@@ -20,6 +21,7 @@ const SPOTS: Record<SpotKey, { x: number; y: number; w: number; h: number; objec
   competitions: { x: 84, y: 200, w: 292, h: 242, object: "Drawing board" },
   experience: { x: 1072, y: 306, w: 142, h: 136, object: "Hard hat" },
   contact: { x: 1226, y: 334, w: 72, h: 108, object: "Phone" },
+  certificates: { x: 1014, y: 458, w: 206, h: 150, object: "Drawers" },
 };
 
 const VIEW_W = 1360;
@@ -38,6 +40,27 @@ export function WorkDesk({ groups }: WorkDeskProps) {
   const [hover, setHover] = useState<SpotKey | null>(null);
   const [time, setTime] = useState<{ h: number; m: number } | null>(null);
 
+  const [night, setNight] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  // The theme lives on <html>, so it survives moving between pages.
+  useEffect(() => {
+    const sync = () => setNight(document.documentElement.classList.contains("night"));
+    sync();
+    window.addEventListener("nightchange", sync);
+    return () => window.removeEventListener("nightchange", sync);
+  }, []);
+
+  function toggleNight() {
+    setNight(document.documentElement.classList.toggle("night"));
+  }
+
+  function openDrawer() {
+    setDrawerOpen(true);
+    dialogRef.current?.showModal();
+  }
+
   // Wall clock runs on Dubai time (UTC+4, no daylight saving).
   useEffect(() => {
     const tick = () => {
@@ -53,10 +76,11 @@ export function WorkDesk({ groups }: WorkDeskProps) {
   // The monitor previews whichever group is being pointed at, architecture otherwise.
   const preview = hover && isGroup(hover) ? hover : groups[0].key;
 
-  const items: { key: SpotKey; label: string; count?: number; href: string }[] = [
+  const items: { key: SpotKey; label: string; count?: number; href?: string }[] = [
     ...groups.map((g) => ({ key: g.key, label: g.label, count: g.projects.length, href: `/#work-${g.key}` })),
     { key: "experience", label: "Experience", href: "/#experience" },
     { key: "contact", label: "Contact", href: "/#contact" },
+    { key: "certificates", label: "Certificates" },
   ];
 
   const point = (key: SpotKey) => ({
@@ -95,16 +119,16 @@ export function WorkDesk({ groups }: WorkDeskProps) {
               </g>
             )}
             <circle cx="230" cy="96" r="4" fill="var(--color-maroon)" />
-            <text x="230" y="166" textAnchor="middle" className="desk-small">DUBAI</text>
+            <text x="230" y="166" textAnchor="middle" className="desk-small is-wall">DUBAI</text>
           </g>
-          <path d="M936 118h64l66 322H870z" fill="url(#desk-light)" />
+          <path d="M936 118h64l66 322H870z" fill="url(#desk-light)" className="desk-cone" />
           <path d="M968 0v78" stroke="var(--color-navy)" strokeWidth="3" />
           <path d="M944 78h48l18 42h-84z" fill="var(--color-navy)" />
           <path d="M926 120h84" stroke="#f3dfae" strokeWidth="4" />
           <g>
             <rect x="1096" y="92" width="150" height="112" fill="var(--color-elevated)" stroke="var(--color-navy)" strokeWidth="6" />
             <rect x="1107" y="103" width="128" height="90" fill="none" stroke="var(--color-stone)" strokeWidth="1.5" />
-            <text x="1171" y="128" textAnchor="middle" className="desk-small">AUTODESK CERTIFIED</text>
+            <text x="1171" y="128" textAnchor="middle" className="desk-small">AUTODESK TRAINING</text>
             <text x="1171" y="152" textAnchor="middle" className="desk-serif">Revit</text>
             <text x="1171" y="174" textAnchor="middle" className="desk-serif">Navisworks</text>
           </g>
@@ -113,8 +137,16 @@ export function WorkDesk({ groups }: WorkDeskProps) {
           <path d="M20 624h1320" stroke="var(--color-stone)" strokeWidth="2" />
           <path d="M108 456 84 624M132 456l-8 168M1262 456l8 168M1286 456l24 168" stroke="var(--color-navy)" strokeWidth="5" strokeLinecap="round" />
           <rect x="1014" y="456" width="206" height="150" fill="var(--color-navy)" />
-          {[466, 512, 558].map((y) => (
-            <g key={y}>
+          <rect x="1023" y="466" width="188" height="39" fill="#11192a" />
+          {/* Certificates rise out of the top drawer as it opens. */}
+          <g className={`desk-papers${drawerOpen || hover === "certificates" ? " is-open" : ""}`}>
+            <rect x="1040" y="470" width="70" height="32" fill="#fff" stroke="var(--color-stone)" />
+            <rect x="1086" y="474" width="70" height="28" fill="#f3dfae" stroke="var(--color-stone)" />
+            <rect x="1132" y="470" width="66" height="32" fill="#fff" stroke="var(--color-stone)" />
+            <path d="M1048 478h34M1094 482h30M1140 478h32" stroke="var(--color-maroon)" strokeWidth="3" />
+          </g>
+          {[558, 512, 466].map((y, i) => (
+            <g key={y} className={`desk-drawer${i === 2 && (drawerOpen || hover === "certificates") ? " is-open" : ""}`}>
               <rect x="1023" y={y} width="188" height="39" fill="var(--color-navy-soft)" />
               <rect x="1097" y={y + 16} width="40" height="6" rx="3" fill="var(--color-stone)" />
             </g>
@@ -241,26 +273,60 @@ export function WorkDesk({ groups }: WorkDeskProps) {
           // The numbered links below are the keyboard route, so the
           // drawn objects stay out of the tab order.
           const name = `${s.object}: ${item.label}`;
-          return (
-            <Link key={item.key} href={item.href} className="desk-spot" style={style} tabIndex={-1} aria-label={name} {...point(item.key)}>
+          const inner = (
+            <>
               <span className="desk-dot">{i + 1}</span>
               <span className="desk-tag">
                 {item.label}
                 {item.count ? `, ${item.count} projects` : ""}
               </span>
+            </>
+          );
+          return item.href ? (
+            <Link key={item.key} href={item.href} className="desk-spot" style={style} tabIndex={-1} aria-label={name} {...point(item.key)}>
+              {inner}
             </Link>
+          ) : (
+            <button key={item.key} type="button" onClick={openDrawer} className="desk-spot" style={style} tabIndex={-1} aria-label={name} {...point(item.key)}>
+              {inner}
+            </button>
           );
         })}
+
+        <button
+          type="button"
+          className="desk-spot desk-lamp"
+          style={{ left: "67.6%", top: "6%", width: "7.2%", height: "14.5%" }}
+          aria-pressed={night}
+          aria-label="Night mode"
+          onClick={toggleNight}
+        >
+          <span className="desk-tag">{night ? "Back to daylight" : "Switch to night"}</span>
+        </button>
       </div>
 
-      <nav aria-label="Project groups" className="desk-menu">
-        {items.map((item, i) => (
-          <Link key={item.key} href={item.href} className={`desk-pill${hover === item.key ? " is-lit" : ""}`} {...point(item.key)}>
-            <span aria-hidden="true">{i + 1}</span>
-            {item.label}
-          </Link>
-        ))}
+      <nav aria-label="Desk menu" className="desk-menu">
+        {items.map((item, i) => {
+          const className = `desk-pill${hover === item.key ? " is-lit" : ""}`;
+          const inner = (
+            <>
+              <span aria-hidden="true">{i + 1}</span>
+              {item.label}
+            </>
+          );
+          return item.href ? (
+            <Link key={item.key} href={item.href} className={className} {...point(item.key)}>
+              {inner}
+            </Link>
+          ) : (
+            <button key={item.key} type="button" aria-haspopup="dialog" onClick={openDrawer} className={className} {...point(item.key)}>
+              {inner}
+            </button>
+          );
+        })}
       </nav>
+
+      <CertificateDialog ref={dialogRef} onClose={() => setDrawerOpen(false)} />
     </Container>
   );
 }

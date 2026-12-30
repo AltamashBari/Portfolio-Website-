@@ -260,6 +260,10 @@ export const projects: Project[] = [
     status: "Design Development",
     workType: "Architectural",
     featured: true,
+    award: {
+      title: "Best Residential High-Rise Development, Asia Pacific Property Awards 2017",
+      note: "Awarded to the project. Altamash worked on it later, at Architect Hafeez Contractor.",
+    },
     summary: "An award-winning luxury tower rising over the old Khatau Mills.",
     intro:
       "Monte South is an award-winning luxury development near South Mumbai at Byculla, spread across a 12.5-acre plot of the historic Khatau Mills. Four residential towers of 60-plus storeys hold ultra-spacious homes above a podium beach and amazon-themed landscaping. Altamash worked on the project during his time at Architect Hafeez Contractor.",
