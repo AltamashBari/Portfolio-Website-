@@ -1,10 +1,18 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useRef, type PointerEvent } from "react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
 import { AnimatedHeading } from "@/components/motion/AnimatedHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { HeroBackgroundDrift } from "@/components/motion/HeroBackgroundDrift";
+import { HeroBirds } from "@/components/motion/HeroBirds";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 
@@ -26,10 +34,34 @@ export function Hero() {
   const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
   const contentOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.25]);
 
+  // Pointer depth: the renders lean away from the cursor and the birds lean
+  // towards it. Mouse only, so touch scrolling never nudges the scene.
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const px = useSpring(pointerX, { stiffness: 60, damping: 18 });
+  const py = useSpring(pointerY, { stiffness: 60, damping: 18 });
+  const imageX = useTransform(px, [-1, 1], [16, -16]);
+  const imageY = useTransform(py, [-1, 1], [10, -10]);
+  const birdsX = useTransform(px, [-1, 1], [-26, 26]);
+  const birdsY = useTransform(py, [-1, 1], [-14, 14]);
+
+  function handlePointerMove(e: PointerEvent<HTMLElement>) {
+    if (reduce || e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    pointerX.set(((e.clientX - r.left) / r.width) * 2 - 1);
+    pointerY.set(((e.clientY - r.top) / r.height) * 2 - 1);
+  }
+
   return (
-    <section ref={sectionRef} className="relative min-h-[100dvh] w-full overflow-hidden">
+    <section
+      ref={sectionRef}
+      onPointerMove={handlePointerMove}
+      className="day relative min-h-[100dvh] w-full overflow-hidden"
+    >
       <motion.div className="absolute inset-0" style={{ y: reduce ? 0 : bgY }}>
-        <HeroBackgroundDrift />
+        <motion.div className="absolute inset-0 scale-105" style={{ x: imageX, y: imageY }}>
+          <HeroBackgroundDrift />
+        </motion.div>
       </motion.div>
 
       {/* Scrim for legible light text over the render */}
@@ -37,6 +69,10 @@ export function Hero() {
         aria-hidden
         className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/35 to-ink/40"
       />
+
+      <motion.div className="absolute inset-0" style={{ x: birdsX, y: birdsY }}>
+        <HeroBirds />
+      </motion.div>
 
       <motion.div style={{ y: reduce ? 0 : contentY, opacity: reduce ? 1 : contentOpacity }}>
         <Container className="relative flex min-h-[100dvh] flex-col justify-end pb-16 pt-24 md:pb-24">
