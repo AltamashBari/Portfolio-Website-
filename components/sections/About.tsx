@@ -7,7 +7,7 @@ import { certifications, experience, profile, skillGroups } from "@/lib/content"
 
 const [degree, ...school] = profile.degree.split(", ");
 const languages = skillGroups.find((g) => g.label === "Languages")?.items ?? [];
-const autodesk = certifications.filter((c) => c.organisation === "Autodesk");
+const training = certifications.filter((c) => c.image);
 
 /** About, laid out as a one-glance CV: ID card, profile and record, toolkit. */
 export function About() {
@@ -65,12 +65,15 @@ export function About() {
                   </ul>
                 </div>
                 <div>
-                  <h3 className="cv-label">Certified</h3>
+                  <h3 className="cv-label">Autodesk training</h3>
                   <ul className="cv-list">
-                    {autodesk.map((c) => (
+                    {training.map((c) => (
                       <li key={c.title}>
-                        <strong>{c.title.split(": ")[1]}</strong>
-                        {c.title.split(": ")[0]}, {c.year}
+                        <strong>{c.title.split(": ")[0]}</strong>
+                        {c.title.split(": ")[1]}, {c.year}.{" "}
+                        <a href={c.image} target="_blank" rel="noreferrer" className="text-ink underline underline-offset-4 hover:text-olive">
+                          View certificate
+                        </a>
                       </li>
                     ))}
                   </ul>

@@ -1,6 +1,5 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
-import { credentialBadges, strengths, toolkit, type ToolIcon } from "@/lib/toolkit";
+import { strengths, toolkit, type ToolIcon } from "@/lib/toolkit";
 
 const ICONS: Record<ToolIcon, ReactNode> = {
   // Two towers on a ground line
@@ -28,33 +27,10 @@ const ICONS: Record<ToolIcon, ReactNode> = {
   documents: <path d="M8 6.5V3h8.5L20 6.5V17h-4M4 6.5h8.5L16 10v11H4zM7 13h6M7 17h6" />,
 };
 
-function Badges() {
-  const ready = credentialBadges.filter((b) => b.url && b.image);
-  if (ready.length === 0) return null;
-  return (
-    <div>
-      <h3 className="cv-label">Verified credentials</h3>
-      <ul className="grid grid-cols-2 gap-4">
-        {ready.map((badge) => (
-          <li key={badge.title}>
-            <a href={badge.url} target="_blank" rel="noreferrer" className="tk-badge">
-              <Image src={badge.image} alt="" width={110} height={110} />
-              <span>{badge.title.split(": ")[1]}</span>
-              <small>Verify on Credly, {badge.year}</small>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-/** Credentials, then software tiles with a note on hover, focus or tap. */
+/** Software tiles with a note on hover, focus or tap. */
 export function Toolkit() {
   return (
     <div className="space-y-8">
-      <Badges />
-
       {toolkit.map((group) => (
         <div key={group.label}>
           <h3 className="cv-label">{group.label}</h3>
@@ -64,18 +40,18 @@ export function Toolkit() {
                 <button
                   type="button"
                   className="tk"
-                  aria-label={`${tool.name}: ${tool.use}${tool.certified ? ". Autodesk Certified Professional" : ""}`}
+                  aria-label={`${tool.name}: ${tool.use}${tool.trained ? ". Autodesk training certificate" : ""}`}
                 >
                   <span className={`tk-tile tk-${tool.tone}`} aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                       {ICONS[tool.icon]}
                     </svg>
-                    {tool.certified && <span className="tk-cert">✓</span>}
+                    {tool.trained && <span className="tk-cert">✓</span>}
                   </span>
                   <span className="tk-name" aria-hidden="true">{tool.name}</span>
                   <span className="tk-tip" aria-hidden="true">
                     {tool.use}
-                    {tool.certified && <em>Autodesk Certified</em>}
+                    {tool.trained && <em>Autodesk training certificate</em>}
                   </span>
                 </button>
               </li>
