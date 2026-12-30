@@ -445,7 +445,7 @@ article section:not(.day) figure img { cursor: zoom-in; }
 .cs-metrics em { margin-left: 8px; font-style: normal; font-size: 0.75rem; color: var(--color-olive); }
 .cs-verdict { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--color-stone); line-height: 1.65; color: var(--color-brown); }
 
-.cs-tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--color-stone); }
+.cs-tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: thin; border-bottom: 1px solid var(--color-stone); }
 .cs-tabs button { flex: none; min-height: 46px; padding: 0 18px; border-bottom: 3px solid transparent; font-size: 0.95rem; color: var(--color-taupe); cursor: pointer; }
 .cs-tabs button:hover { color: var(--color-ink); }
 .cs-tabs [aria-selected="true"] { border-color: var(--color-maroon); font-weight: 600; color: var(--color-ink); }
@@ -572,7 +572,7 @@ html:has(dialog.pr[open], dialog.lb[open]) { overflow: hidden; }
 .rb-tab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; padding: 14px 22px; background: #1f2c43; color: #f7f4ee; }
 .rb-tab span { font-weight: 600; }
 .rb-tab em { font-size: 0.85rem; font-style: normal; color: #f0c56a; }
-.rb-panels { display: flex; overflow-x: auto; }
+.rb-panels { display: flex; overflow-x: auto; scrollbar-width: thin; }
 .rb-panel { flex: 1 0 auto; border-right: 1px solid var(--color-stone); }
 .rb-panel:last-child { border-right: 0; }
 .rb-panel > div { display: flex; justify-content: center; padding: 14px 8px 8px; }
