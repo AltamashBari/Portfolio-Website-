@@ -6,6 +6,8 @@
  */
 export interface DiagramFloor {
   name: string;
+  /** Short label on the drawing, e.g. "G" or "2". */
+  mark: string;
   summary: string;
   rooms: string[];
   /** Where the numbered marker sits. */
@@ -34,6 +36,7 @@ const diagrams: Record<string, BuildingDiagram> = {
     floors: [
       {
         name: "Second floor",
+        mark: "2",
         summary: "Overnight rest, set above the noise of the concourse.",
         rooms: ["Dormitories", "Changing and bathing rooms", "Dining area", "Kitchen"],
         dot: [640, 150],
@@ -41,6 +44,7 @@ const diagrams: Record<string, BuildingDiagram> = {
       },
       {
         name: "First floor",
+        mark: "1",
         summary: "The offices that run the terminal, with a cafeteria alongside.",
         rooms: ["Regional manager's offices", "Conference room", "Security room", "Cafeteria and kitchen"],
         dot: [640, 395],
@@ -48,6 +52,7 @@ const diagrams: Record<string, BuildingDiagram> = {
       },
       {
         name: "Terminal floor",
+        mark: "T",
         summary: "Tickets and help at the entrance, then a long waiting hall lined with bus bays on both sides.",
         rooms: ["Ticket counters", "Enquiry room and help desk", "Air-conditioned waiting areas", "Cloak rooms", "VIP room", "Shops and kiosks"],
         dot: [400, 690],
@@ -55,6 +60,7 @@ const diagrams: Record<string, BuildingDiagram> = {
       },
       {
         name: "Footprint",
+        mark: "F",
         summary: "The outline on the ground. The notched edge is where each bus pulls in.",
         rooms: ["Bus bays", "Entrance ramp"],
         dot: [400, 985],
@@ -69,6 +75,7 @@ const diagrams: Record<string, BuildingDiagram> = {
     floors: [
       {
         name: "Third floor",
+        mark: "3",
         summary: "The leisure level, where a gaming zone runs the depth of the building.",
         rooms: ["Gaming zone", "Food court", "Anchor shops", "Shops"],
         dot: [560, 205],
@@ -76,6 +83,7 @@ const diagrams: Record<string, BuildingDiagram> = {
       },
       {
         name: "Second floor",
+        mark: "2",
         summary: "Smaller shops around the atrium, with the first of the food courts.",
         rooms: ["Food court", "Anchor shops", "Shops"],
         dot: [560, 497],
@@ -83,6 +91,7 @@ const diagrams: Record<string, BuildingDiagram> = {
       },
       {
         name: "First floor",
+        mark: "1",
         summary: "The supermarket continues upstairs, linked by escalators through the atrium.",
         rooms: ["Supermarket", "Anchor shops", "Shops"],
         dot: [560, 780],
@@ -90,6 +99,7 @@ const diagrams: Record<string, BuildingDiagram> = {
       },
       {
         name: "Ground floor",
+        mark: "G",
         summary: "A public base with separate cores for the offices, the shops and the homes above.",
         rooms: ["Supermarket", "Kiosks", "Anchor shops", "Office, commercial and residential cores"],
         dot: [560, 1063],
