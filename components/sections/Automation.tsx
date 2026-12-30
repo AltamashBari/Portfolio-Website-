@@ -32,8 +32,8 @@ export function Automation() {
             I build my own tools, with AI.
           </h2>
           <p className="mt-5 leading-relaxed text-brown">
-            A lot of BIM work is repetition. I use AI every day to write scripts and test ideas faster, so tagging,
-            dimensioning and checking take less of the week and design gets more of it. I know what these tools should
+            A lot of BIM work is repetition. I use AI to write scripts and test ideas faster, so tagging,
+            dimensioning and checking can take less of the week and design gets more of it. I know what these tools should
             do because I have done the same work by hand.
           </p>
         </Reveal>
