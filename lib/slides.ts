@@ -9,6 +9,8 @@ export interface Slide {
   points?: string[];
   facts?: Fact[];
   shots?: Shot[];
+  /** Proportional bar above the figures, one colour per part. */
+  bar?: { value: number; color: string }[];
 }
 
 /** Headings that support the page but would slow a presentation down. */
@@ -48,7 +50,9 @@ export function buildSlides(project: Project, study?: CaseStudy): Slide[] {
       if (block.type === "tower") shots = [block.slideShot];
       else if (block.type === "options") shots = block.options.map((o) => o.shots[0]);
       else if (block.type === "tabs") shots = [block.tabs[0].shot];
-      else if (block.type === "compare") shots = [block.before.shot, block.after.shot];
+      else if (block.type === "compare") {
+        shots = [block.before, block.after].map((s) => ({ ...s.shot, caption: s.label }));
+      }
       else if (block.type === "gallery") shots = block.shots.slice(0, 4);
       const facts =
         block.type === "bars"
@@ -56,7 +60,8 @@ export function buildSlides(project: Project, study?: CaseStudy): Slide[] {
           : block.type === "register"
             ? block.groups.map((g) => ({ value: String(g.counts.reduce((a, b) => a + b, 0)), label: `${g.name} sheets` }))
             : undefined;
-      slides.push({ kind: "content", title: block.title, points: block.points, shots, facts });
+      const bar = block.type === "bars" ? block.parts.map((p) => ({ value: p.value, color: p.color })) : undefined;
+      slides.push({ kind: "content", title: block.title, points: block.points, shots, facts, bar });
     }
   }
 
