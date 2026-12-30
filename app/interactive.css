@@ -26,7 +26,6 @@
 
 /* ---------- ID card ---------- */
 .idc { --strap: var(--color-navy); --strap-soft: var(--color-navy-soft); position: relative; width: 300px; max-width: 100%; margin-inline: auto; }
-.resume-hero .idc { --strap: var(--color-maroon); --strap-soft: #843343; }
 .idc-swing { transform-origin: 50% 0; will-change: transform; }
 .idc-lanyard {
   display: block;
