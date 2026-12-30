@@ -562,7 +562,7 @@ html:has(dialog.pr[open], dialog.lb[open]) { overflow: hidden; }
   .pr-brief { grid-template-columns: repeat(3, 1fr); gap: 56px; }
   .pr-content { grid-template-columns: 1.7fr 1fr; height: 100%; }
   .pr-shots { height: calc(100dvh - 66px); }
-  .pr-shots img { width: 100%; height: 100%; max-height: none; }
+  .pr-shots img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; }
   .pr-shots.n2 { grid-template-rows: 1fr 1fr; }
   .pr-shots.n3, .pr-shots.n4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
 }
