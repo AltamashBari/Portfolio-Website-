@@ -1,10 +1,11 @@
+import type { ReactNode } from "react";
 import { ParallaxImage } from "@/components/motion/ParallaxImage";
 import { AnimatedHeading } from "@/components/motion/AnimatedHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import type { Project } from "@/lib/types";
 
-export function ProjectHero({ project }: { project: Project }) {
+export function ProjectHero({ project, children }: { project: Project; children?: ReactNode }) {
   return (
     <section className="day relative min-h-[85vh] w-full overflow-hidden">
       <div className="absolute inset-0">
@@ -49,6 +50,7 @@ export function ProjectHero({ project }: { project: Project }) {
             </div>
           )}
         </Reveal>
+        {children}
       </Container>
     </section>
   );
