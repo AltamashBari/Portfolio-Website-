@@ -60,7 +60,7 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${onDark ? "day" : ""} ${
         scrolled
           ? "border-b border-stone/60 bg-canvas/90 backdrop-blur-md"
           : "border-b border-transparent"
