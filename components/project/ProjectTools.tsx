@@ -171,10 +171,19 @@ function SlideView({ slide }: { slide: Slide }) {
               <button key={s.src} type="button" onClick={() => openLightbox(shots, shots.indexOf(s))} aria-label={`Zoom: ${s.caption ?? s.alt}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={s.src} alt={s.alt} />
+                {shots.length > 1 && <span>{s.caption ?? s.alt}</span>}
               </button>
             ))
           : slide.facts && (
-              <dl className="pr-facts is-small">
+              <div className="pr-figures">
+                {slide.bar && (
+                  <div className="pr-chart" aria-hidden="true">
+                    {slide.bar.map((b) => (
+                      <i key={b.color} style={{ flexGrow: b.value, background: b.color }} />
+                    ))}
+                  </div>
+                )}
+                <dl className="pr-facts is-small">
                 {slide.facts.map((f) => (
                   <div key={f.label}>
                     <dt>{f.value}</dt>
@@ -182,6 +191,7 @@ function SlideView({ slide }: { slide: Slide }) {
                   </div>
                 ))}
               </dl>
+              </div>
             )}
       </div>
       <div className="pr-text">
@@ -195,6 +205,7 @@ function SlideView({ slide }: { slide: Slide }) {
 /** Full-screen slides for interviews. Arrow keys, space, or the buttons. */
 function Presentation({ slides, title }: { slides: Slide[]; title: string }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const next = useRef<HTMLButtonElement>(null);
   const [at, setAt] = useState(0);
   const last = slides.length - 1;
   const go = (step: number) => setAt((i) => Math.max(0, Math.min(last, i + step)));
@@ -202,6 +213,7 @@ function Presentation({ slides, title }: { slides: Slide[]; title: string }) {
   function start() {
     setAt(0);
     ref.current?.showModal();
+    next.current?.focus();
     document.documentElement.requestFullscreen?.().catch(() => {});
   }
   function finish() {
@@ -239,7 +251,7 @@ function Presentation({ slides, title }: { slides: Slide[]; title: string }) {
             {at + 1} / {slides.length}
           </span>
           <button type="button" onClick={() => go(-1)} aria-disabled={at === 0} aria-label="Previous slide">←</button>
-          <button type="button" onClick={() => go(1)} aria-disabled={at === last} aria-label="Next slide">→</button>
+          <button ref={next} type="button" onClick={() => go(1)} aria-disabled={at === last} aria-label="Next slide">→</button>
           <button type="button" onClick={finish}>Close</button>
         </div>
       </dialog>
