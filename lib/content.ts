@@ -146,14 +146,16 @@ export const stats: Stat[] = [
 
 export const certifications: Certification[] = [
   {
-    title: "Autodesk Certified Professional: Revit",
-    organisation: "Autodesk",
-    year: "2024",
+    title: "Revit: Autodesk Authorized Training Center course",
+    organisation: "Novatr",
+    year: "2025",
+    image: "/portfolio/certificates/revit-atc.webp",
   },
   {
-    title: "Autodesk Certified Professional: Navisworks",
-    organisation: "Autodesk",
-    year: "2024",
+    title: "Navisworks: Autodesk Authorized Training Center course",
+    organisation: "Novatr",
+    year: "2025",
+    image: "/portfolio/certificates/navisworks-atc.webp",
   },
   {
     title: "BIM Architecture Professional Course",
