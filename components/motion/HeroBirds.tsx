@@ -4,15 +4,15 @@ import { useEffect, useRef } from "react";
 
 /** x and y are fractions of the hero; size in px; speed in px per second. */
 const FLOCK = [
-  { x: 0.1, y: 0.2, size: 30, speed: 26 },
-  { x: 0.14, y: 0.165, size: 23, speed: 25 },
-  { x: 0.17, y: 0.22, size: 26, speed: 27 },
-  { x: 0.21, y: 0.185, size: 19, speed: 25 },
-  { x: 0.24, y: 0.245, size: 21, speed: 26 },
-  { x: 0.62, y: 0.15, size: 34, speed: 32 },
-  { x: 0.67, y: 0.2, size: 25, speed: 31 },
-  { x: 0.72, y: 0.135, size: 21, speed: 32 },
-  { x: 0.88, y: 0.29, size: 17, speed: 22 },
+  { x: 0.1, y: 0.2, size: 44, speed: 26 },
+  { x: 0.14, y: 0.165, size: 33, speed: 25 },
+  { x: 0.17, y: 0.22, size: 38, speed: 27 },
+  { x: 0.21, y: 0.185, size: 28, speed: 25 },
+  { x: 0.24, y: 0.245, size: 30, speed: 26 },
+  { x: 0.62, y: 0.15, size: 49, speed: 32 },
+  { x: 0.67, y: 0.2, size: 36, speed: 31 },
+  { x: 0.72, y: 0.135, size: 30, speed: 32 },
+  { x: 0.88, y: 0.29, size: 25, speed: 22 },
 ];
 
 /** Birds scatter when the pointer comes this close, in px. */
