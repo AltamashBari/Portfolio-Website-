@@ -25,7 +25,7 @@ export const profile = {
     "Architect designing healthcare, transit, and skylines where clarity, climate, and human experience meet.",
   // Longer intro used in the About section.
   intro:
-    "Altamash Bari is a BIM Architect and Architectural Designer with 4+ years across high-rise residential and commercial work in India and the UAE. Based in Dubai, he currently leads architectural and fa\u00e7ade BIM delivery on landmark projects, including the Sheikh Zayed Museum, Expo City's Sky and Mangrove Residences, and Bristol Towers.",
+    "Altamash Bari is a BIM Architect and Architectural Designer working across high-rise residential and commercial work in India and the UAE. Based in Dubai, he currently leads architectural and fa\u00e7ade BIM delivery on landmark projects, including the Sheikh Zayed Museum, Expo City's Sky and Mangrove Residences, and Bristol Towers.",
   email: "Barialt0786@gmail.com",
   phoneUAE: "+971 56 830 4363",
   linkedin: "https://www.linkedin.com/in/altamash-bari-2b7733201",
@@ -129,13 +129,6 @@ export const stats: Stat[] = [
     tag: "PROJECTS LED & DELIVERED",
     description: "Architectural, interior and BIM projects taken from concept through to delivery.",
     label: "Architectural, interior and BIM projects taken from concept through to delivery.",
-  },
-  {
-    value: "4",
-    suffix: "+",
-    tag: "YEARS OF EXPERIENCE",
-    description: "Across architecture, interior design and BIM delivery in India and the UAE.",
-    label: "Across architecture, interior design and BIM delivery in India and the UAE.",
   },
   {
     value: "5",
