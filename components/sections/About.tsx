@@ -1,11 +1,18 @@
 import { Container } from "@/components/ui/Container";
+import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/motion/Reveal";
-import { MaskedImage } from "@/components/motion/MaskedImage";
-import { profile, skillGroups } from "@/lib/content";
+import { IdCard } from "@/components/sections/IdCard";
+import { Toolkit } from "@/components/sections/Toolkit";
+import { certifications, experience, profile, skillGroups } from "@/lib/content";
 
+const [degree, ...school] = profile.degree.split(", ");
+const languages = skillGroups.find((g) => g.label === "Languages")?.items ?? [];
+const autodesk = certifications.filter((c) => c.organisation === "Autodesk");
+
+/** About, laid out as a one-glance CV: ID card, profile and record, toolkit. */
 export function About() {
   return (
-    <section id="about" className="py-[var(--spacing-section)]">
+    <section id="about" className="cv-sheet py-[var(--spacing-section)]">
       <Container>
         <Reveal>
           <h2 className="max-w-[24ch] text-balance font-display text-[clamp(1.9rem,4vw,3.4rem)] font-medium leading-[1.08] tracking-[-0.01em]">
@@ -14,21 +21,11 @@ export function About() {
           </h2>
         </Reveal>
 
-        <div className="mt-16 grid items-start gap-10 lg:mt-24 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <MaskedImage
-              src="/portfolio/altamash.jpg"
-              alt="Portrait of Altamash Bari"
-              width={1134}
-              height={1387}
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              className="aspect-[4/5] w-full"
-              imgClassName="h-full w-full object-cover"
-            />
-          </div>
+        <div className="mt-12 grid items-start gap-x-12 gap-y-16 md:grid-cols-[300px_1fr] lg:mt-16 xl:grid-cols-[300px_1fr_300px] xl:gap-x-16">
+          <IdCard />
 
-          <div className="lg:col-span-6 lg:col-start-7">
-            <div className="space-y-6 text-[1.05rem] leading-relaxed text-brown">
+          <Reveal className="md:pt-24">
+            <div className="space-y-5 leading-relaxed text-brown">
               <p>{profile.intro}</p>
               <p>
                 He treats every model as the single source of truth for a project: understand the
@@ -37,21 +34,58 @@ export function About() {
               </p>
             </div>
 
-            <p className="mt-8 font-display text-3xl italic text-olive">{profile.motto}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <Button href="/resume">View and save CV</Button>
+              <Button href="/#contact" variant="ghost" withArrow={false}>
+                Get in touch
+              </Button>
+            </div>
 
-            <dl className="mt-10 grid gap-8 border-t border-stone pt-8 sm:grid-cols-3">
-              {skillGroups.map((group) => (
-                <div key={group.label}>
-                  <dt className="text-sm text-taupe">{group.label}</dt>
-                  <dd className="mt-2 space-y-1 text-sm text-brown/90">
-                    {group.items.map((item) => (
-                      <div key={item}>{item}</div>
-                    ))}
-                  </dd>
+            <div className="mt-12 grid gap-10 border-t border-stone pt-10 sm:grid-cols-2">
+              <div>
+                <h3 className="cv-label">Experience</h3>
+                <ul className="cv-list">
+                  {experience.map((item) => (
+                    <li key={item.period}>
+                      <span className="tabular">{item.period}</span>
+                      <strong>{item.organisation}</strong>
+                      {item.role.replace(" | ", ", ")}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="space-y-10">
+                <div>
+                  <h3 className="cv-label">Education</h3>
+                  <ul className="cv-list">
+                    <li>
+                      <strong>{degree}</strong>
+                      {school.join(", ")}
+                    </li>
+                  </ul>
                 </div>
-              ))}
-            </dl>
-          </div>
+                <div>
+                  <h3 className="cv-label">Certified</h3>
+                  <ul className="cv-list">
+                    {autodesk.map((c) => (
+                      <li key={c.title}>
+                        <strong>{c.title.split(": ")[1]}</strong>
+                        {c.title.split(": ")[0]}, {c.year}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <h3 className="cv-label">Languages</h3>
+                  <p className="text-sm text-brown">{languages.join(", ")}</p>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal className="md:col-start-2 xl:col-start-3 xl:pt-24">
+            <Toolkit />
+          </Reveal>
         </div>
       </Container>
     </section>
