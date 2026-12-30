@@ -23,6 +23,8 @@ interface BlockBase {
   intro: string;
   /** Talking points for the matching slide in Present mode. */
   points: string[];
+  /** Images for that slide, when the default choice is not the best one. */
+  slideShots?: Shot[];
 }
 
 export interface TowerLevel {
@@ -55,6 +57,8 @@ export type CaseBlock =
     })
   | (BlockBase & {
       type: "options";
+      /** Both options in one drawing, shown full width below the numbers. */
+      board?: Shot;
       options: { name: string; chosen?: boolean; shots: Shot[]; values: number[] }[];
       metrics: { label: string; unit: string; better: "high" | "low" | "none" }[];
       verdict: string;
@@ -272,6 +276,8 @@ const studies: Record<string, CaseStudy> = {
           "Shared space drops from 32% to 25.3%",
           "76 more homes on the main plot, in exchange for four more floors",
         ],
+        slideShots: [shot("gh-compare", "Joined and separate towers side by side, as models and site plans", "Joined towers on the left, separate towers on the right")],
+        board: shot("gh-compare", "Joined and separate towers side by side, as models and site plans", "The full comparison: joined towers on the left, separate towers on the right. The tick marks the option taken forward."),
         metrics: [
           { label: "Floor area inside homes", unit: "%", better: "high" },
           { label: "Shared space", unit: "%", better: "low" },
@@ -302,12 +308,38 @@ const studies: Record<string, CaseStudy> = {
       },
       {
         type: "tabs",
+        title: "Why joining towers costs space",
+        intro: "The same homes, drawn twice: as separate towers above, and as one joined block below.",
+        points: [
+          "Towers A and B against joined Tower D: the same eight homes on each floor",
+          "The joined block needs 345 sqm of shared space per floor, against 271 sqm",
+          "With twelve homes the gap grows: 580 sqm against 403 sqm",
+          "The area inside the homes stays almost the same, so the extra is all corridor and core",
+        ],
+        slideShots: [
+          shot("gh-plates-ab-d", "Floor plans of Towers A and B above joined Tower D", "Towers A and B, against Tower D"),
+          shot("gh-plates-abc-e", "Floor plans of Towers A, B and C above joined Tower E", "Towers A, B and C, against Tower E"),
+        ],
+        tabs: [
+          { label: "Two towers or one block", shot: shot("gh-plates-ab-d", "Floor plans of Towers A and B above joined Tower D", "Towers A and B, against joined Tower D"), text: "Towers A and B hold the same eight homes per floor as Tower D. Joining them adds 28% more shared space.", rows: [["Homes per floor", "8 in both"], ["Area inside homes", "944.5 sqm separate, 943.9 sqm joined"], ["Shared space per floor", "270.5 sqm separate, 345.1 sqm joined"], ["Total length", "76.5 m separate, 65.1 m joined"]] },
+          { label: "Three towers or one block", shot: shot("gh-plates-abc-e", "Floor plans of Towers A, B and C above joined Tower E", "Towers A, B and C, against joined Tower E"), text: "With twelve homes the gap grows. Tower E needs 44% more shared space than Towers A, B and C together.", rows: [["Homes per floor", "12 in both"], ["Area inside homes", "1,490.6 sqm separate, 1,481.8 sqm joined"], ["Shared space per floor", "403.1 sqm separate, 579.8 sqm joined"], ["Total length", "124.6 m separate, 98.7 m joined"]] },
+          { label: "The whole plot", shot: shot("gh-far", "Site plans and floor area tables for the joined and separate options", "Floor area count for both options"), text: "Counted over the main plot, separate towers give almost 8,000 sqm more floor area to homes.", rows: [["Floor area used", "210,332 sqm separate, 209,771 sqm joined"], ["Inside homes", "191,884 sqm separate, 183,904 sqm joined"], ["Shared space", "53,378 sqm separate, 67,495 sqm joined"]] },
+        ],
+      },
+      {
+        type: "tabs",
         title: "Five towers, one family",
         intro: "Each tower type mixes different apartments around the same kind of lift core.",
         points: [
           "Towers A, B and C are separate towers with four homes per floor",
           "Towers D and E join the same apartments into longer blocks",
           "Every type shares one core idea: three lifts, a fire lift and a central stair",
+        ],
+        slideShots: [
+          shot("gh-tower-a", "Tower A typical floor plan", "Tower A"),
+          shot("gh-tower-b", "Tower B typical floor plan", "Tower B"),
+          shot("gh-tower-c", "Tower C typical floor plan", "Tower C"),
+          shot("gh-tower-e", "Tower E joined block floor plan", "Tower E"),
         ],
         tabs: [
           { label: "Tower A", shot: shot("gh-tower-a", "Tower A typical floor plan"), text: "The most compact tower. Smaller family apartments share each floor with two-bedroom homes that have a study.", rows: [["Area per floor", "488 sqm"], ["Footprint", "29.95 x 27.5 m"], ["3BHK with servant room", "123.7 sqm"], ["2BHK with study", "96.3 sqm"], ["Number planned", "5"]] },
@@ -344,7 +376,23 @@ const studies: Record<string, CaseStudy> = {
           shot("gh-zoning", "Zoning of the wider Shalimar One World masterplan"),
           shot("gh-plot", "Plots A and B within the masterplan"),
           shot("gh-aerial", "The site beside the Gomti river"),
+        ],
+      },
+      {
+        type: "gallery",
+        title: "Views, plans and tables",
+        intro: "The main drawings together. Select any image to see it full screen.",
+        points: ["Concept view of the towers around the central green", "Typical floors for each tower type", "Area tables that back up every number"],
+        shots: [
           shot("gh-hero", "Concept view along the landscaped boulevard"),
+          shot("gh-concept", "Concept model of the separate towers around the central green"),
+          shot("gh-tower-a", "Tower A typical floor plan"),
+          shot("gh-tower-b", "Tower B typical floor plan"),
+          shot("gh-tower-c", "Tower C typical floor plan"),
+          shot("gh-tower-d", "Tower D joined block floor plan"),
+          shot("gh-tower-e", "Tower E joined block floor plan"),
+          shot("gh-area", "Floor area statement for Plots A and B"),
+          shot("gh-table-ab-d", "Area count per floor, Towers A and B against Tower D"),
         ],
       },
     ],

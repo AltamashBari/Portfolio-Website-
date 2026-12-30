@@ -54,6 +54,7 @@ export function buildSlides(project: Project, study?: CaseStudy): Slide[] {
         shots = [block.before, block.after].map((s) => ({ ...s.shot, caption: s.label }));
       }
       else if (block.type === "gallery") shots = block.shots.slice(0, 4);
+      if (block.slideShots) shots = block.slideShots;
       const facts =
         block.type === "bars"
           ? block.parts.map((p) => ({ value: p.value.toLocaleString("en-US"), label: `${p.label} (${block.unit})` }))

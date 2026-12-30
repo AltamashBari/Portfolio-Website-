@@ -1,5 +1,12 @@
 /** Pixel sizes of the images in /public/portfolio/case. */
 export const caseSizes: Record<string, [number, number]> = {
+  "gh-compare": [2200, 1608],
+  "gh-far": [2200, 1042],
+  "gh-plates-ab-d": [1819, 2000],
+  "gh-plates-abc-e": [2000, 1477],
+  "gh-table-ab-d": [1025, 1500],
+  "gh-area": [2000, 1376],
+  "gh-concept": [1300, 838],
   "gh-aerial": [1300, 827],
   "gh-extents": [1300, 1005],
   "gh-hero": [1700, 936],
