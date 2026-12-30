@@ -232,6 +232,14 @@ function Options({ block }: { block: Of<"options"> }) {
           <p className="cs-verdict">{block.verdict}</p>
         </div>
       </div>
+      {block.board && (
+        <figure className="cs-sections">
+          <div>
+            <ShotButton shot={block.board} sizes="(max-width: 1400px) 95vw, 1270px" className="is-paper" />
+            <figcaption>{block.board.caption}</figcaption>
+          </div>
+        </figure>
+      )}
     </div>
   );
 }
